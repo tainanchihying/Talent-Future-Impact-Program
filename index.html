@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企業留才 × 未來人才共好培力公益計畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --primary-green:   #164A41;
+  --secondary-green: #2D6A4F;
+  --light-green-bg:  #E8F5E9;
+  --fresh-clean-bg:  #F4F9F6;
+  --gold-text:       #BC8A42;
+  --gold-accent:     #D4A373;
+  --amber-orange:    #A25A2C;
+  --cream-bg:        #FAEDCD;
+  --card-cream:      #FEFBEA;
+  --fresh-clean-bg:  #F4F9F6;
+  --ink-dark:        #1C1C1C;
+  --muted:           #554E45;
+  --rule:            #D9C9A8;
+  --white:           #ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  color:var(--ink-dark);
+  background:var(--cream-bg);
+  overflow-x:hidden;
+  font-size:16px;
+}
+.reveal,.reveal-l,.reveal-r,.reveal-s{
+  opacity:0;
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal{transform:translateY(32px);}
+.reveal-l{transform:translateX(-32px);}
+.reveal-r{transform:translateX(32px);}
+.reveal-s{transform:scale(.93);}
+.reveal.in,.reveal-l.in,.reveal-r.in,.reveal-s.in{
+  opacity:1 !important;
+  transform:none !important;
+}
+.container{max-width:1100px;margin:0 auto;padding:0 32px;}
+.sec-label{
+  font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold-text);
+  text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:16px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--rule);}
+.sec-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:38px;font-weight:900;color:var(--primary-green);line-height:1.35;margin-bottom:14px;
+}
+.sec-sub{font-size:17px;color:var(--muted);line-height:1.85;max-width:660px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(22,74,65,.97);backdrop-filter:blur(14px);
+  padding:0 32px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(212,163,115,.25);
+}
+.nav-brand{
+  font-family:'Noto Serif TC',serif;
+  font-size:14px;font-weight:700;color:var(--gold-accent);letter-spacing:.04em;
+}
+.nav-links{display:flex;gap:26px;}
+.nav-links a{
+  font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;
+  letter-spacing:.06em;transition:color .2s;
+}
+.nav-links a:hover{color:var(--gold-accent);}
+.nav-cta{
+  background:var(--gold-text);color:white;
+  font-size:13px;font-weight:700;padding:8px 18px;border-radius:3px;
+  text-decoration:none;letter-spacing:.06em;transition:all .2s;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.nav-cta:hover{background:var(--gold-accent);transform:translateY(-1px);}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(145deg,var(--primary-green) 0%,#1f5c4f 55%,#164a41 100%);
+  display:flex;flex-direction:column;
+  position:relative;overflow:hidden;padding-top:60px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 40%,rgba(212,163,115,.13) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%,rgba(45,106,79,.25) 0%,transparent 60%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(212,163,115,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,163,115,.05) 1px,transparent 1px);
+  background-size:64px 64px;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  max-width:1100px;margin:0 auto;padding:88px 32px 60px;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;flex:1;
+}
+.hero-eyebrow{
+  font-size:12px;letter-spacing:.16em;color:var(--gold-accent);font-weight:500;
+  display:flex;align-items:center;gap:10px;margin-bottom:20px;
+}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold-accent);display:block;}
+.hero-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:46px;font-weight:900;color:white;line-height:1.25;margin-bottom:18px;
+}
+.hero-title .gold{color:var(--gold-accent);}
+.hero-tagline{font-size:18px;color:rgba(255,255,255,.8);line-height:1.85;margin-bottom:32px;}
+.hero-tagline strong{color:var(--gold-accent);}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--gold-text);color:white;
+  font-size:15px;font-weight:700;padding:14px 28px;border-radius:4px;
+  text-decoration:none;letter-spacing:.05em;transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary:hover{background:var(--gold-accent);transform:translateY(-2px);}
+.btn-ghost{
+  background:transparent;color:rgba(255,255,255,.82);
+  font-size:15px;font-weight:500;padding:14px 28px;border-radius:4px;
+  text-decoration:none;letter-spacing:.05em;transition:all .2s;
+  border:1px solid rgba(255,255,255,.28);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{border-color:var(--gold-accent);color:var(--gold-accent);}
+.hero-cards{display:flex;flex-direction:column;gap:14px;}
+.hero-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(212,163,115,.22);
+  border-radius:10px;padding:24px 26px;backdrop-filter:blur(8px);transition:all .25s;
+}
+.hero-card:hover{background:rgba(255,255,255,.12);border-color:rgba(212,163,115,.45);}
+.hc-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.hc-icon{font-size:1.5rem;color:var(--gold-accent);}
+.hc-label{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--gold-accent);}
+.hc-list{list-style:none;}
+.hc-list li{
+  font-size:14px;color:rgba(255,255,255,.75);line-height:1.6;
+  padding:3.5px 0;display:flex;align-items:flex-start;gap:9px;
+}
+.hc-list li i{color:var(--secondary-green);font-size:.9rem;margin-top:3px;flex-shrink:0;}
+.trust-strip{
+  position:relative;z-index:1;
+  background:rgba(212,163,115,.1);border-top:1px solid rgba(212,163,115,.22);
+  padding:16px 32px;display:flex;align-items:center;justify-content:center;
+  gap:44px;flex-wrap:wrap;
+}
+.trust-item{display:flex;align-items:center;gap:9px;font-size:13px;color:rgba(255,255,255,.58);letter-spacing:.04em;}
+.trust-item i{color:var(--gold-accent);font-size:1.1rem;}
+.trust-item span{color:var(--gold-accent);font-weight:700;}
+
+/* PAIN */
+.pain-section{padding:96px 0;background:var(--fresh-clean-bg);}
+.pain-section .sec-label{color:var(--gold-text);}
+.pain-section .sec-label::after{background:rgba(22,74,65,.15);}
+.pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;}
+.pain-card{
+  background:var(--white);border:1px solid rgba(22,74,65,.08);
+  border-radius:10px;padding:28px 22px;transition:all .28s;
+  box-shadow:0 4px 12px rgba(22,74,65,.04);
+}
+.pain-card:hover{border-color:var(--gold-text);transform:translateY(-4px);box-shadow:0 8px 24px rgba(22,74,65,.09);}
+.pain-card-icon{font-size:2rem;color:var(--primary-green);margin-bottom:14px;display:block;}
+.pain-title{font-size:15px;font-weight:700;color:var(--primary-green);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.pain-title i{font-size:1rem;color:var(--amber-orange);}
+.pain-desc{font-size:14px;color:var(--muted);line-height:1.7;}
+.pain-answer{
+  margin-top:44px;text-align:center;
+  font-family:'Noto Serif TC',serif;
+  font-size:22px;font-weight:700;color:var(--white);
+  padding:24px 32px;background:var(--primary-green);border-radius:8px;
+  letter-spacing:.04em;box-shadow:0 4px 14px rgba(22,74,65,.2);
+}
+
+/* DUAL */
+.dual-section{padding:96px 0;background:var(--cream-bg);}
+.dual-grid{display:grid;grid-template-columns:1fr 72px 1fr;gap:0;margin-top:44px;align-items:stretch;}
+.track{border-radius:10px;padding:34px 30px;}
+.track-in{background:var(--light-green-bg);border:1.5px solid rgba(45,106,79,.25);}
+.track-out{background:#FEF5E4;border:1.5px solid rgba(188,138,66,.25);}
+.track-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px;}
+.track-head-icon{font-size:1.8rem;margin-top:2px;}
+.track-in .track-head-icon{color:var(--secondary-green);}
+.track-out .track-head-icon{color:var(--gold-text);}
+.track-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:900;}
+.track-in .track-title{color:var(--primary-green);}
+.track-out .track-title{color:var(--amber-orange);}
+.track-sub{font-size:13px;color:var(--muted);margin-bottom:20px;font-weight:500;letter-spacing:.04em;}
+.track-list{list-style:none;}
+.track-list li{
+  font-size:14.5px;padding:7px 0;line-height:1.6;
+  display:flex;align-items:flex-start;gap:10px;
+  border-bottom:1px solid rgba(0,0,0,.07);
+}
+.track-list li:last-child{border-bottom:none;}
+.track-list li i{color:var(--secondary-green);font-size:.9rem;flex-shrink:0;margin-top:3px;}
+.track-gri{margin-top:18px;padding:10px 14px;border-radius:5px;font-size:12.5px;font-weight:600;line-height:1.6;}
+.track-in .track-gri{background:var(--primary-green);color:var(--gold-accent);}
+.track-out .track-gri{background:rgba(188,138,66,.12);color:var(--amber-orange);border:1px solid rgba(188,138,66,.3);}
+.divider-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 10px;}
+.div-line{flex:1;width:1px;background:var(--rule);}
+.div-badge{
+  background:var(--primary-green);color:var(--gold-accent);
+  font-family:'Noto Serif TC',serif;
+  font-size:12.5px;font-weight:700;padding:12px 9px;border-radius:5px;
+  text-align:center;line-height:1.6;letter-spacing:.05em;
+}
+
+/* NLP */
+.nlp-section{padding:96px 0;background:var(--white);}
+.nlp-section .sec-label{color:var(--gold-text);}
+.nlp-section .sec-label::after{background:rgba(22,74,65,.15);}
+.nlp-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:52px;}
+.nlp-text .sec-title{color:var(--primary-green);}
+.nlp-text .sec-sub{color:var(--muted);}
+.nlp-vs{background:var(--fresh-clean-bg);border:1px solid rgba(22,74,65,.1);border-radius:10px;padding:26px;}
+.vs-label{font-size:12px;letter-spacing:.1em;font-weight:700;margin-bottom:8px;text-transform:uppercase;}
+.vs-bad{
+  background:rgba(0,0,0,.03);border-radius:6px;padding:16px;
+  font-size:14px;color:var(--muted);line-height:1.65;
+  border-left:3px solid #ccc;margin-bottom:14px;
+}
+.vs-bad .vs-label{color:#999;}
+.vs-arrow-row{text-align:center;margin:10px 0;color:var(--primary-green);font-size:1.4rem;}
+.vs-good{
+  background:var(--light-green-bg);border-radius:6px;padding:16px;
+  font-size:14px;color:var(--primary-green);line-height:1.65;
+  border-left:3px solid var(--secondary-green);
+}
+.vs-good .vs-label{color:var(--secondary-green);}
+.nlp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.nlp-card{
+  background:var(--fresh-clean-bg);border:1px solid rgba(22,74,65,.08);
+  border-radius:10px;padding:24px 20px;
+  border-top:3px solid var(--primary-green);transition:all .28s;
+}
+.nlp-card:hover{background:var(--white);transform:translateY(-5px);box-shadow:0 8px 24px rgba(22,74,65,.08);border-color:var(--gold-text);}
+.nlp-num{font-size:12px;font-weight:700;color:var(--primary-green);letter-spacing:.1em;margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.nlp-num i{font-size:1.1rem;color:var(--gold-text);}
+.nlp-problem{font-size:14px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.nlp-problem i{color:var(--amber-orange);font-size:1rem;}
+.nlp-arrow{color:var(--gold-text);font-size:1.3rem;display:block;margin:8px 0;}
+.nlp-result{font-size:15px;font-weight:700;color:var(--primary-green);margin-bottom:8px;}
+.nlp-detail{font-size:13.5px;color:var(--muted);line-height:1.6;}
+
+/* COURSES */
+.courses-section{padding:96px 0;background:var(--cream-bg);}
+.courses-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px;}
+.course-card{
+  background:var(--card-cream);border:1px solid var(--rule);border-radius:10px;
+  overflow:hidden;transition:all .28s;display:flex;flex-direction:column;
+}
+.course-card:hover{transform:translateY(-6px);box-shadow:0 14px 36px rgba(22,74,65,.13);}
+.course-top{height:5px;background:var(--primary-green);}
+.course-card:nth-child(3) .course-top{background:var(--gold-text);}
+.course-body{padding:22px 18px;flex:1;display:flex;flex-direction:column;}
+.course-card-icon{font-size:1.8rem;color:var(--primary-green);margin-bottom:12px;}
+.course-card:nth-child(3) .course-card-icon{color:var(--gold-text);}
+.course-pain-tag{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+  padding:3px 9px;border-radius:3px;margin-bottom:8px;
+  background:var(--light-green-bg);color:var(--secondary-green);
+  border:1px solid rgba(45,106,79,.2);
+}
+.course-name{
+  font-family:'Noto Serif TC',serif;
+  font-size:18px;font-weight:900;color:#0b2e27;margin-bottom:12px;line-height:1.4;
+  letter-spacing:0.02em;
+}
+.course-core{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;flex:1;}
+.course-divider{height:1px;background:var(--rule);margin-bottom:12px;}
+.course-tags{display:flex;flex-direction:column;gap:5px;}
+.course-tag{font-size:12px;padding:4px 9px;border-radius:3px;font-weight:500;display:flex;align-items:center;gap:6px;}
+.course-tag i{font-size:.8rem;}
+.tag-in{background:var(--light-green-bg);color:var(--secondary-green);}
+.tag-out{background:#FEF5E4;color:var(--amber-orange);}
+
+/* WELFARE */
+.welfare-section{padding:96px 0;background:var(--light-green-bg);}
+.welfare-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:44px;align-items:start;}
+.welfare-card{background:white;border-radius:10px;padding:30px;box-shadow:0 4px 22px rgba(22,74,65,.09);margin-bottom:18px;}
+.wc-icon{font-size:2rem;color:var(--primary-green);margin-bottom:15px;}
+.wc-title{font-size:17px;font-weight:700;color:var(--primary-green);margin-bottom:10px;}
+.wc-desc{font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:18px;}
+.wc-highlight{
+  background:var(--card-cream);border-left:3px solid var(--gold-text);
+  border-radius:0 6px 6px 0;padding:12px 16px;
+  font-size:14px;color:var(--amber-orange);font-weight:500;line-height:1.65;
+}
+.welfare-funnel{background:var(--primary-green);border-radius:10px;padding:30px;}
+.funnel-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:18px;font-weight:700;color:var(--gold-accent);margin-bottom:22px;
+  display:flex;align-items:center;gap:10px;
+}
+.funnel-step{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.funnel-step:last-child{border-bottom:none;}
+.funnel-num{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:var(--gold-text);color:white;font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.funnel-text-title{font-size:14.5px;font-weight:700;color:white;margin-bottom:5px;}
+.funnel-text-body{font-size:13px;color:rgba(255,255,255,.55);line-height:1.65;}
+
+/* PLANS */
+.plans-section{padding:96px 0;background:var(--primary-green);}
+.plans-section .sec-label{color:var(--gold-accent);}
+.plans-section .sec-label::after{background:rgba(212,163,115,.25);}
+.plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px;max-width:820px;margin-left:auto;margin-right:auto;}
+.plan-card{
+  border-radius:10px;overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.05);
+  transition:all .28s;display:flex;flex-direction:column;
+}
+.plan-card:hover{transform:translateY(-5px);border-color:rgba(212,163,115,.45);}
+.plan-card.featured{border-color:var(--gold-text);background:rgba(188,138,66,.09);}
+.plan-card.featured:hover{transform:translateY(-5px);}
+.plan-top{padding:22px 24px;background:rgba(255,255,255,.05);}
+.plan-card.featured .plan-top{background:rgba(188,138,66,.15);}
+.plan-badge-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.plan-badge{font-size:11px;padding:3px 10px;border-radius:3px;font-weight:700;display:inline-flex;align-items:center;gap:5px;}
+.badge-rec{background:var(--gold-text);color:white;}
+.badge-start{background:rgba(255,255,255,.12);color:rgba(255,255,255,.7);}
+.plan-name{font-size:14px;font-weight:700;color:rgba(255,255,255,.72);letter-spacing:.05em;margin-bottom:8px;}
+.plan-price{font-family:'Noto Serif TC',serif;font-size:36px;font-weight:900;color:var(--gold-accent);}
+.plan-price-note{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px;}
+.plan-body{padding:22px 24px;flex:1;}
+.plan-items{list-style:none;margin-bottom:18px;}
+.plan-items li{
+  font-size:14px;padding:6px 0;
+  display:flex;align-items:flex-start;gap:9px;
+  line-height:1.55;color:rgba(255,255,255,.78);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.plan-items li:last-child{border-bottom:none;}
+.plan-items li i{color:var(--secondary-green);font-size:.9rem;flex-shrink:0;margin-top:3px;}
+.plan-note{
+  background:rgba(188,138,66,.13);border-left:2px solid var(--gold-text);
+  border-radius:0 5px 5px 0;padding:10px 14px;
+  font-size:13px;color:var(--gold-accent);line-height:1.6;
+}
+
+/* SDG */
+.sdg-section{padding:80px 0;background:var(--cream-bg);}
+.sdg-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:44px;}
+.sdg-table{background:white;border:1px solid var(--rule);border-radius:10px;overflow:hidden;}
+.sdg-row{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--rule);}
+.sdg-row:last-child{border-bottom:none;}
+.sdg-code{background:var(--light-green-bg);padding:16px 18px;font-size:13px;font-weight:700;color:var(--secondary-green);display:flex;align-items:center;}
+.sdg-desc{padding:16px 18px;font-size:14px;color:var(--ink-dark);line-height:1.6;}
+.report-box{background:var(--primary-green);border-radius:10px;padding:30px;}
+.report-title{font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;color:var(--gold-accent);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.report-label{font-size:12px;letter-spacing:.1em;color:var(--gold-text);font-weight:700;margin-bottom:10px;text-transform:uppercase;}
+.report-text{
+  font-size:14px;color:rgba(255,255,255,.72);line-height:1.85;
+  background:rgba(255,255,255,.06);border-radius:5px;padding:18px;
+  border-left:2px solid var(--gold-text);
+}
+
+/* CTA */
+.cta-section{
+  padding:110px 0;
+  background:linear-gradient(145deg,var(--primary-green) 0%,#1f5c4f 60%,#164a41 100%);
+  position:relative;overflow:hidden;text-align:center;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 70% at 50% 50%,rgba(212,163,115,.1) 0%,transparent 70%);
+}
+.cta-inner{position:relative;z-index:1;}
+.cta-pre{
+  font-size:12px;letter-spacing:.18em;color:var(--gold-text);font-weight:700;
+  text-transform:uppercase;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.cta-pre::before,.cta-pre::after{content:'';width:36px;height:1px;background:var(--gold-text);}
+.cta-title{font-family:'Noto Serif TC',serif;font-size:42px;font-weight:900;color:white;line-height:1.3;margin-bottom:16px;}
+.cta-title .amber{color:var(--gold-accent);}
+.cta-sub{font-size:17px;color:rgba(255,255,255,.62);margin-bottom:48px;line-height:1.8;}
+.cta-options{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:820px;margin:0 auto 44px;}
+.cta-option{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;padding:28px 20px;
+  transition:all .28s;text-decoration:none;display:block;
+}
+.cta-option:hover{background:rgba(255,255,255,.12);border-color:var(--gold-text);transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.2);}
+.cta-opt-icon{font-size:2rem;color:var(--gold-accent);margin-bottom:14px;}
+.cta-opt-title{font-size:16px;font-weight:700;color:white;margin-bottom:7px;}
+.cta-opt-desc{font-size:14px;color:rgba(255,255,255,.52);line-height:1.65;}
+
+/* QR Code 智慧分流 */
+.qr-wrap{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.qr-wrap img{width:120px;height:120px;border:4px solid rgba(255,255,255,.85);border-radius:6px;display:block;}
+.qr-hint{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.04em;}
+@media(max-width:900px){.qr-wrap{display:none;}}
+
+.cta-contacts{
+  display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap;
+  padding:26px 32px;background:rgba(255,255,255,.06);border-radius:10px;
+  max-width:720px;margin:0 auto 30px;border:1px solid rgba(212,163,115,.2);
+}
+.cta-contact{display:flex;align-items:center;gap:9px;font-size:15px;color:rgba(255,255,255,.75);}
+.cta-contact i{color:var(--gold-accent);font-size:1.1rem;}
+.cta-contact strong{color:var(--gold-accent);}
+.cta-orgs{font-size:13px;color:rgba(255,255,255,.35);line-height:1.9;}
+
+/* FOOTER */
+footer{background:#0d2e27;border-top:1px solid rgba(212,163,115,.18);padding:22px 32px;text-align:center;}
+.footer-text{font-size:12.5px;color:rgba(255,255,255,.3);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;}
+  .hero-title{font-size:32px;}
+  .pain-grid{grid-template-columns:1fr 1fr;}
+  .nlp-intro{grid-template-columns:1fr;}
+  .nlp-cards{grid-template-columns:1fr 1fr;}
+  .courses-grid{grid-template-columns:1fr;}
+  .dual-grid{grid-template-columns:1fr;gap:18px;}
+  .divider-col{display:none;}
+  .welfare-grid{grid-template-columns:1fr;}
+  .plans-grid{grid-template-columns:1fr;}
+  .sdg-grid{grid-template-columns:1fr;}
+  .cta-options{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .trust-strip{gap:22px;}
+  .reveal-l, .reveal-r { transform: translateY(20px); }
+}
+@media(max-width:600px){
+  .hero-title{font-size:28px;}
+  .sec-title{font-size:24px;}
+  .pain-grid{grid-template-columns:1fr;}
+  .nlp-cards{grid-template-columns:1fr;}
+  .container{padding:0 20px;}
+  .hero-inner{padding:70px 20px 48px;}
+}
+
+/* ── MOBILE NAV RIGHT GROUP ── */
+.nav-right { display:flex; align-items:center; gap:10px; }
+.nav-plans-btn {
+  display:none;
+  font-size:12px; font-weight:700; color:rgba(255,255,255,.82);
+  text-decoration:none; padding:7px 13px; border-radius:3px;
+  border:1px solid rgba(255,255,255,.28); letter-spacing:.04em;
+  transition:all .2s; white-space:nowrap;
+}
+.nav-plans-btn:hover { border-color:var(--gold-accent); color:var(--gold-accent); }
+@media(max-width:900px){
+  .nav-plans-btn { display:inline-flex; align-items:center; }
+}
+
+/* ── FONT SIZE UPGRADES ── */
+.sec-title { font-size:40px; }
+@media(max-width:600px){ .sec-title { font-size:28px; } }
+
+.sec-sub strong { font-size:17px; color:var(--primary-green); }
+.hero-tagline strong { font-size:20px; }
+
+/* ── COURSE NAME: big, bold, unmissable ── */
+.course-name {
+  font-family:'Noto Serif TC',serif;
+  font-size:22px !important;
+  font-weight:900 !important;
+  color:#0b2e27;
+  line-height:1.45 !important;
+  letter-spacing:0.03em;
+  margin-bottom:14px !important;
+  padding-top:4px;
+}
+@media(max-width:900px){
+  .course-name { font-size:24px !important; }
+}
+
+/* ── MOBILE CARD PADDING ── */
+@media(max-width:900px){
+  .course-body { padding:20px 16px; }
+  .plan-body { padding:20px 18px; }
+  .plan-top { padding:18px 18px; }
+  .welfare-card { padding:24px 20px; }
+  .track { padding:24px 20px; }
+}
+
+/* ── LINE HEIGHT & PARAGRAPH BREATHING ── */
+.plan-items li { font-size:14.5px; line-height:1.65; padding:8px 0; }
+.track-list li { font-size:14.5px; line-height:1.65; padding:9px 0; }
+.hc-list li { font-size:14.5px; line-height:1.65; }
+.nlp-detail { font-size:14px; line-height:1.7; }
+.wc-desc { font-size:15px; line-height:1.85; }
+.pain-desc { font-size:14.5px; line-height:1.75; }
+.course-core { font-size:14px; line-height:1.7; }
+
+
+/* ── NAV BRAND: link style + mobile line break ── */
+a.nav-brand {
+  text-decoration: none;
+  color: var(--gold-accent);
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.35;
+  display: inline-block;
+  max-width: 200px;
+}
+a.nav-brand:hover { color: var(--gold-lt, #E8C06A); }
+.nav-brand-br { display: none; }
+@media(max-width: 900px) {
+  a.nav-brand { font-size: 12.5px; max-width: 150px; }
+  .nav-brand-br { display: inline; }
+}
+@media(max-width: 400px) {
+  a.nav-brand { font-size: 11.5px; max-width: 130px; }
+}
+
+/* ── PLAN SUP: supplementary text block on mobile ── */
+.plan-sup {
+  display: inline;
+  font-size: 13px;
+  color: rgba(255,255,255,.55);
+  font-weight: 400;
+}
+@media(max-width: 900px) {
+  .plan-sup {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,.5);
+    padding-left: 0;
+  }
+  /* Make li flex-column so supplement wraps cleanly */
+  .plan-items li {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    padding: 10px 0;
+  }
+  /* Keep icon inline with first line */
+  .plan-items li > i {
+    display: none;
+  }
+  .plan-items li::before {
+    content: "✔";
+    color: var(--secondary-green);
+    font-size: .85rem;
+    margin-bottom: 2px;
+    display: block;
+  }
+  .plan-items li:last-child::before { content: "✔"; }
+}
+
+/* ── MOBILE PLAN CARD PADDING ── */
+@media(max-width: 900px) {
+  .plan-top { padding: 18px 16px; }
+  .plan-body { padding: 18px 16px; }
+  .plan-price { font-size: 28px; }
+  .plan-name { font-size: 13px; }
+}
+
+/* ── SEC-TITLE & COURSE NAME kept large ── */
+.sec-title { font-size: 40px; line-height: 1.3; }
+@media(max-width: 600px) { .sec-title { font-size: 26px; } }
+
+.course-name {
+  font-family: 'Noto Serif TC', serif !important;
+  font-size: 21px !important;
+  font-weight: 900 !important;
+  color: #0b2e27 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0.03em !important;
+  margin-bottom: 14px !important;
+}
+@media(max-width: 900px) {
+  .course-name { font-size: 22px !important; }
+}
+
+/* ── NAV PLANS BTN: ensure correct anchor ── */
+.nav-plans-btn { text-decoration: none; }
+
+/* ── SMOOTH SCROLL already on html tag, just ensure ── */
+html { scroll-behavior: smooth; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">企業留才 × 未來人才<br class="nav-brand-br">共好培力計畫</a>
+  <div class="nav-links">
+    <a href="#pain">痛點</a>
+    <a href="#dual">共好架構</a>
+    <a href="#nlp">NLP 師資</a>
+    <a href="#courses">課程主題</a>
+    <a href="#plans">合作方案</a>
+  </div>
+  <div class="nav-right">
+    <a href="#plans" class="nav-plans-btn"><i class="fa-solid fa-layer-group" style="font-size:.8rem;margin-right:5px;"></i>合作方案</a>
+    <a href="https://lin.ee/SnqROh5" target="_blank" class="nav-cta">
+      <i class="fa-brands fa-line"></i> 加入官方帳號
+    </a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">臺南市織英教育與公益協會</div>
+      <h1 class="hero-title">企業留才 ×<br>未來人才<br><span class="gold">共好培力公益計畫</span></h1>
+      <p class="hero-tagline">
+        讓一筆 ESG 預算打破一次性消耗<br>
+        升級為同步創造 <strong>「員工福祉 × 公益影響」</strong> 的永續資產
+      </p>
+      <div class="hero-btns">
+        <a href="#plans" class="btn-primary"><i class="fa-solid fa-layer-group"></i> 查看合作方案</a>
+        <a href="https://lin.ee/SnqROh5" target="_blank" class="btn-ghost"><i class="fa-brands fa-line"></i> 預約 15 分鐘交流</a>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-card">
+        <div class="hc-head">
+          <i class="fa-solid fa-shield-halved hc-icon"></i>
+          <span class="hc-label">對內留才｜組織受益</span>
+        </div>
+        <ul class="hc-list">
+          <li><i class="fa-solid fa-circle-check"></i>提升員工心理韌性，降低離職率</li>
+          <li><i class="fa-solid fa-circle-check"></i>導入親子幸福模組，打造友善職場</li>
+          <li><i class="fa-solid fa-circle-check"></i>1 對 1 NLP 韌性教練體驗</li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <div class="hc-head">
+          <i class="fa-solid fa-bullhorn hc-icon"></i>
+          <span class="hc-label">對外揚名｜社會共好</span>
+        </div>
+        <ul class="hc-list">
+          <li><i class="fa-solid fa-circle-check"></i>認養校園公益場次，培育未來人才</li>
+          <li><i class="fa-solid fa-circle-check"></i>動態影片＋GRI 揭露素材</li>
+          <li><i class="fa-solid fa-circle-check"></i>直接寫入年度永續報告書</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="trust-strip">
+    <div class="trust-item"><i class="fa-solid fa-award"></i><span>30 場+</span>實務驗證</div>
+    <div class="trust-item"><i class="fa-solid fa-globe"></i><span>GRI / SDGs</span>國際標準對應</div>
+    <div class="trust-item"><i class="fa-solid fa-headset"></i><span>100%</span>一站式統籌執行</div>
+    <div class="trust-item"><i class="fa-solid fa-brain"></i><span>NLP</span>專業師資認證</div>
+  </div>
+</section>
+
+<section class="pain-section" id="pain">
+  <div class="container">
+    <div class="sec-label reveal">您正在承受的隱形虧損</div>
+    <h2 class="sec-title reveal">許多企業主都面臨同樣的困境</h2>
+    <p class="sec-sub reveal">ESG 預算年年花，卻說不出具體成果；員工培訓辦了一場又一場，三個月後什麼都忘了。這不是您的問題，而是傳統做法的結構性缺陷。</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal" style="transition-delay:.08s">
+        <i class="fa-solid fa-person-drowning pain-card-icon"></i>
+        <div class="pain-title"><i class="fa-solid fa-xmark"></i>員工心累</div>
+        <div class="pain-desc">情緒耗竭、流失率高，招募與訓練成本不斷空轉，組織陷入惡性循環</div>
+      </div>
+      <div class="pain-card reveal" style="transition-delay:.16s">
+        <i class="fa-solid fa-arrows-spin pain-card-icon"></i>
+        <div class="pain-title"><i class="fa-solid fa-xmark"></i>溝通內耗</div>
+        <div class="pain-desc">跨部門協作卡關，執行力打折，管理成本持續攀升，效率無法提升</div>
+      </div>
+      <div class="pain-card reveal" style="transition-delay:.24s">
+        <i class="fa-solid fa-user-minus pain-card-icon"></i>
+        <div class="pain-title"><i class="fa-solid fa-xmark"></i>世代難留</div>
+        <div class="pain-desc">年輕優秀人才在意職場幸福感，只給薪水已經不夠，留才成本居高不下</div>
+      </div>
+      <div class="pain-card reveal" style="transition-delay:.32s">
+        <i class="fa-solid fa-file-circle-question pain-card-icon"></i>
+        <div class="pain-title"><i class="fa-solid fa-xmark"></i>ESG 只剩捐款</div>
+        <div class="pain-desc">流於無感贊助，難以量化影響力，年度報告書缺乏具體可揭露的深度素材</div>
+      </div>
+    </div>
+    <div class="pain-answer reveal" style="transition-delay:.4s">這四個企業痛點，我們幫您用一筆預算一次解決。</div>
+  </div>
+</section>
+
+<section class="dual-section" id="dual">
+  <div class="container">
+    <div class="sec-label reveal">核心架構</div>
+    <h2 class="sec-title reveal">一筆預算，完成兩件大事</h2>
+    <p class="sec-sub reveal">對內強化企業人才韌性，對外支持校園未來人才，形成兼具員工福祉與公益影響的 ESG 行動。</p>
+    <div class="dual-grid">
+      <div class="track track-in reveal-l">
+        <div class="track-head">
+          <i class="fa-solid fa-shield-halved track-head-icon"></i>
+          <div>
+            <div class="track-title">對內留才</div>
+            <div class="track-sub">組織受益｜深耕組織資本</div>
+          </div>
+        </div>
+        <ul class="track-list">
+          <li><i class="fa-solid fa-circle-check"></i>提升員工心理韌性，從根本降低情緒耗竭與離職率</li>
+          <li><i class="fa-solid fa-circle-check"></i>改善跨部門溝通，降低組織內耗，釋放執行效率</li>
+          <li><i class="fa-solid fa-circle-check"></i>導入親子幸福模組，解決員工後顧之憂</li>
+          <li><i class="fa-solid fa-circle-check"></i>打造員工真正想待下來的家庭友善職場文化</li>
+          <li><i class="fa-solid fa-circle-check"></i>員工專屬 1 對 1 NLP 韌性教練體驗</li>
+        </ul>
+        <div class="track-gri"><i class="fa-solid fa-certificate" style="margin-right:6px;"></i>直接對應 GRI 403 職業健康與安全、GRI 404 教育與訓練</div>
+      </div>
+      <div class="divider-col">
+        <div class="div-line"></div>
+        <div class="div-badge">一筆<br>投入<br>共好<br>產出</div>
+        <div class="div-line"></div>
+      </div>
+      <div class="track track-out reveal-r">
+        <div class="track-head">
+          <i class="fa-solid fa-bullhorn track-head-icon"></i>
+          <div>
+            <div class="track-title">對外揚名</div>
+            <div class="track-sub">社會共好｜放大社會影響</div>
+          </div>
+        </div>
+        <ul class="track-list">
+          <li><i class="fa-solid fa-circle-check"></i>企業認養校園公益場次，培育未來人才軟實力</li>
+          <li><i class="fa-solid fa-circle-check"></i>將情緒教育、溝通表達、目標規劃與財商帶入校園</li>
+          <li><i class="fa-solid fa-circle-check"></i>動態成果影片 1 支＋完整照片，建立品牌社會形象</li>
+          <li><i class="fa-solid fa-circle-check"></i>組織心理健康匿名結報，供 HR 精準決策</li>
+          <li><i class="fa-solid fa-circle-check"></i>GRI／SDGs 完整揭露素材，直接入永續報告書</li>
+        </ul>
+        <div class="track-gri"><i class="fa-solid fa-certificate" style="margin-right:6px;"></i>直接對應 GRI 413 當地社區、GRI 203 間接經濟影響</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="nlp-section" id="nlp">
+  <div class="container">
+    <div class="sec-label reveal">落地轉化</div>
+    <div class="nlp-intro">
+      <div class="nlp-text">
+        <h2 class="sec-title reveal">結合 NLP 教練師資<br>當場改變，真正帶得走</h2>
+        <p class="sec-sub reveal" style="transition-delay:.1s">NLP 教練式培訓透過腦科學原理與強而有力的教練提問，讓學員在互動中自發覺察並當場取得突破，不只是聽過，而是能真正落實於工作與生活。<br><br>結合中華國際 NLP 教練研究發展教育協會專業師資，導入腦科學概念與教練式引導，確保培訓具備高度互動性與實質行動轉化率。</p>
+      </div>
+      <div class="nlp-vs reveal-r">
+        <div class="vs-bad">
+          <div class="vs-label">傳統課堂</div>
+          單向輸入，學員被動接收，課後缺乏實踐場景，三天後忘光，組織問題依然存在
+        </div>
+        <div class="vs-arrow-row"><i class="fa-solid fa-arrow-down"></i></div>
+        <div class="vs-good">
+          <div class="vs-label">NLP 教練式工作坊</div>
+          腦科學解鎖行為模式，強力教練提問觸發內在洞察，當場改變，真正帶得走
+        </div>
+      </div>
+    </div>
+    <div class="nlp-cards">
+      <div class="nlp-card reveal" style="transition-delay:.08s">
+        <div class="nlp-num"><i class="fa-solid fa-brain"></i>翻轉 01</div>
+        <div class="nlp-problem"><i class="fa-solid fa-triangle-exclamation"></i>員工心累</div>
+        <i class="fa-solid fa-arrow-down nlp-arrow"></i>
+        <div class="nlp-result">情緒即時減壓</div>
+        <div class="nlp-detail">透過腦科學神經調節技術，讓員工當場學會自我調節，恢復即戰力</div>
+      </div>
+      <div class="nlp-card reveal" style="transition-delay:.16s">
+        <div class="nlp-num"><i class="fa-solid fa-comments"></i>翻轉 02</div>
+        <div class="nlp-problem"><i class="fa-solid fa-triangle-exclamation"></i>溝通內耗</div>
+        <i class="fa-solid fa-arrow-down nlp-arrow"></i>
+        <div class="nlp-result">溝通成本減半</div>
+        <div class="nlp-detail">翻轉感知位置，讓員工自發理解主管與同事視角，跨部門摩擦當場降低</div>
+      </div>
+      <div class="nlp-card reveal" style="transition-delay:.24s">
+        <div class="nlp-num"><i class="fa-solid fa-bullseye"></i>翻轉 03</div>
+        <div class="nlp-problem"><i class="fa-solid fa-triangle-exclamation"></i>思維卡點</div>
+        <i class="fa-solid fa-arrow-down nlp-arrow"></i>
+        <div class="nlp-result">目標立即行動</div>
+        <div class="nlp-detail">精準拔除「我做不到」的限制性信念，將目標從想法轉化為具體行動計畫</div>
+      </div>
+      <div class="nlp-card reveal" style="transition-delay:.32s">
+        <div class="nlp-num"><i class="fa-solid fa-user-shield"></i>翻轉 04</div>
+        <div class="nlp-problem"><i class="fa-solid fa-triangle-exclamation"></i>人才難留</div>
+        <i class="fa-solid fa-arrow-down nlp-arrow"></i>
+        <div class="nlp-result">人才根留職場</div>
+        <div class="nlp-detail">課程延伸至家庭關係與財商，解決員工後顧之憂，讓人才因幸福感留下</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="sec-label reveal">五大核心課程模組</div>
+    <h2 class="sec-title reveal">熱門工作坊主題</h2>
+    <p class="sec-sub reveal">企業內訓 × 校園公益場次皆適用，可依需求彈性選擇主題，模組化設計彈性組合。</p>
+    <div class="courses-grid">
+      <div class="course-card reveal" style="transition-delay:.06s">
+        <div class="course-top"></div>
+        <div class="course-body">
+          <i class="fa-solid fa-brain course-card-icon"></i>
+          <span class="course-pain-tag">對治：員工心累</span>
+          <div class="course-name">情緒與壓力調節工作坊</div>
+          <div class="course-core">建立情緒覺察、壓力調節與自我安定能力，從腦科學層面解決耗竭問題。</div>
+          <div class="course-divider"></div>
+          <div class="course-tags">
+            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：提升抗壓力與工作穩定度</span>
+            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：賦能學子自我照顧能力</span>
+          </div>
+        </div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.12s">
+        <div class="course-top"></div>
+        <div class="course-body">
+          <i class="fa-solid fa-comments course-card-icon"></i>
+          <span class="course-pain-tag">對治：溝通內耗</span>
+          <div class="course-name">高效領導式溝通工作坊</div>
+          <div class="course-core">建立理解、表達、提問與影響力溝通能力，讓每次對話都有實質效果。</div>
+          <div class="course-divider"></div>
+          <div class="course-tags">
+            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：強化主管與跨部門協作效率</span>
+            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：提升人際互動與職場軟實力</span>
+          </div>
+        </div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.18s">
+        <div class="course-top"></div>
+        <div class="course-body">
+          <i class="fa-solid fa-bullseye course-card-icon"></i>
+          <span class="course-pain-tag">對治：溝通內耗、員工心累</span>
+          <div class="course-name">目標突破與高效執行力工作坊</div>
+          <div class="course-core">釐清目標、突破卡點，建立穩定行動狀態，讓計畫不只停在紙上。</div>
+          <div class="course-divider"></div>
+          <div class="course-tags">
+            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：加速專案成果落地</span>
+            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：協助青年建立生涯行動規劃</span>
+          </div>
+        </div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.24s">
+        <div class="course-top"></div>
+        <div class="course-body">
+          <i class="fa-solid fa-heart-pulse course-card-icon"></i>
+          <span class="course-pain-tag">對治：人才難留</span>
+          <div class="course-name">親子幸福關係工作坊</div>
+          <div class="course-core">透過親子共學與世代對話，建立家庭情感連結，解決員工後顧之憂。</div>
+          <div class="course-divider"></div>
+          <div class="course-tags">
+            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：打造家庭友善職場 — 30場+驗證</span>
+            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：支持家庭和諧與世代理解</span>
+          </div>
+        </div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:.30s">
+        <div class="course-top"></div>
+        <div class="course-body">
+          <i class="fa-solid fa-coins course-card-icon"></i>
+          <span class="course-pain-tag">對治：人才難留、ESG痛點</span>
+          <div class="course-name">親子財商共學工作坊</div>
+          <div class="course-core">遊戲化體驗引導金錢與資源管理意識，讓理財教育成為家庭對話的開始。</div>
+          <div class="course-divider"></div>
+          <div class="course-tags">
+            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：員工親子日首選</span>
+            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：建立青年正確金錢觀</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="welfare-section">
+  <div class="container">
+    <div class="sec-label reveal">員工福祉延伸加值</div>
+    <h2 class="sec-title reveal">1 對 1 NLP 韌性教練體驗</h2>
+    <p class="sec-sub reveal">工作坊結束後，真正的個人化支持才開始。</p>
+    <div class="welfare-grid">
+      <div>
+        <div class="welfare-card reveal-l">
+          <i class="fa-solid fa-lock wc-icon"></i>
+          <div class="wc-title">絕對隱私保障</div>
+          <div class="wc-desc">每位參與員工享有 40 分鐘專屬 1 對 1 NLP 教練諮詢，協助釐清職場溝通、壓力調節、目標行動或親子家庭議題中的核心卡點。個資與諮詢細節絕對保密，員工可放心說真話，建立最高心理安全感。</div>
+          <div class="wc-highlight"><i class="fa-solid fa-tag" style="margin-right:6px;"></i>延伸優惠：其餘員工可享企業專屬體驗價 NT$1,980／人</div>
+        </div>
+        <div class="welfare-card reveal-l" style="transition-delay:.15s">
+          <i class="fa-solid fa-chart-pie wc-icon"></i>
+          <div class="wc-title">HR 專屬匿名組織心理結報</div>
+          <div class="wc-desc">企業人資取得「整體匿名需求趨勢報告」，了解組織整體心理健康狀況，不涉及任何個人識別資訊，作為後續員工關懷與培訓規劃的決策依據。</div>
+          <div class="wc-highlight"><i class="fa-solid fa-list-check" style="margin-right:6px;"></i>內含：主要議題分布、前三大關注點、建議下一階段培力方向</div>
+        </div>
+      </div>
+      <div class="welfare-funnel reveal-r">
+        <div class="funnel-title"><i class="fa-solid fa-diagram-project"></i>一站式執行流程</div>
+        <div class="funnel-step">
+          <div class="funnel-num">1</div>
+          <div><div class="funnel-text-title">企業投入</div><div class="funnel-text-body">確認培力主題與預算，主導核心決策，其他行政執行免操心</div></div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-num">2</div>
+          <div><div class="funnel-text-title">織英一站統籌</div><div class="funnel-text-body">校園媒合、行政協調、保險、場地安排、專案管理全包</div></div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-num">3</div>
+          <div><div class="funnel-text-title">專業講師執行</div><div class="funnel-text-body">NLP 師資進駐，執行 2 小時高效體驗式工作坊，現場管理全包</div></div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-num">4</div>
+          <div><div class="funnel-text-title">成果完整交付</div><div class="funnel-text-body">結構化結報、活動照片、GRI／SDGs 素材，一次完整交付</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plans-section" id="plans">
+  <div class="container">
+    <div class="sec-label reveal">合作方案</div>
+    <h2 class="sec-title reveal" style="color:white;">契合您的年度 ESG 目標</h2>
+    <p class="sec-sub reveal" style="color:rgba(255,255,255,.58);">企業只需任選工作坊主題與方案，其餘 100% 由織英協會一站式統籌執行。</p>
+    <div class="plans-grid">
+      <div class="plan-card reveal-l">
+        <div class="plan-top">
+          <div class="plan-badge-row"><span class="plan-badge badge-start"><i class="fa-solid fa-rocket"></i>立即啟動</span></div>
+          <div class="plan-name">方案 A｜立即啟動方案</div>
+          <div class="plan-price">NT$98,000</div>
+          <div class="plan-price-note">含稅</div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-items">
+            <li><i class="fa-solid fa-circle-check"></i>企業福祉工作坊 1 場<span class="plan-sup">（2 小時／建議 20–40 人）</span></li>
+            <li><i class="fa-solid fa-circle-check"></i>加碼：<strong>3 名員工 1 對 1 NLP 韌性教練體驗</strong><span class="plan-sup">（40 分鐘／人）</span></li>
+            <li><i class="fa-solid fa-circle-check"></i>活動完整照片與參與紀錄</li>
+            <li><i class="fa-solid fa-circle-check"></i>基礎 ESG 成果素材整理</li>
+          </ul>
+          <div class="plan-note"><i class="fa-solid fa-star" style="margin-right:6px;"></i>適合首次導入，快速建立第一個 ESG 案例</div>
+        </div>
+      </div>
+      <div class="plan-card featured reveal-r">
+        <div class="plan-top">
+          <div class="plan-badge-row"><span class="plan-badge badge-rec"><i class="fa-solid fa-fire"></i>首波推薦</span></div>
+          <div class="plan-name">方案 B｜企業共好方案</div>
+          <div class="plan-price">NT$188,000</div>
+          <div class="plan-price-note">含稅｜標準價 NT$228,000</div>
+        </div>
+        <div class="plan-body">
+          <ul class="plan-items">
+            <li><i class="fa-solid fa-circle-check"></i><strong>效益翻倍！</strong>企業內訓 1 場＋校園公益場 1 場<span class="plan-sup">（每場 2 小時／20–40 人）</span></li>
+            <li><i class="fa-solid fa-circle-check"></i>加碼：<strong>3 名員工 1 對 1 NLP 韌性教練體驗</strong><span class="plan-sup">（40 分鐘／人）</span></li>
+            <li><i class="fa-solid fa-circle-check"></i>獨家：匿名組織心理結報（精準掌握團隊健康度）</li>
+            <li><i class="fa-solid fa-circle-check"></i>動態成果影片 1 支</li>
+            <li><i class="fa-solid fa-circle-check"></i>SDGs／GRI 完整揭露素材</li>
+          </ul>
+          <div class="plan-note"><i class="fa-solid fa-star" style="margin-right:6px;"></i>對內留才 × 對外揚名，一筆投入完成雙向 ESG 影響力</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sdg-section">
+  <div class="container">
+    <div class="sec-label reveal">國際永續標準對應</div>
+    <h2 class="sec-title reveal">成果直接對應 GRI／SDGs</h2>
+    <p class="sec-sub reveal">所有成果交付包皆提供結構化指標對應，可直接無縫揭露於年度永續報告書。</p>
+    <div class="sdg-grid">
+      <div class="sdg-table reveal-l">
+        <div class="sdg-row"><div class="sdg-code">GRI 403</div><div class="sdg-desc">員工福祉、職場健康、心理安全感與壓力調節成效</div></div>
+        <div class="sdg-row"><div class="sdg-code">GRI 404</div><div class="sdg-desc">內訓總時數、參與人次與能力提升數據</div></div>
+        <div class="sdg-row"><div class="sdg-code">GRI 413</div><div class="sdg-desc">校園公益場次、受益學生數與合作學校數</div></div>
+        <div class="sdg-row"><div class="sdg-code">GRI 203</div><div class="sdg-desc">地方人才發展、青年能力培養長線投入</div></div>
+        <div class="sdg-row"><div class="sdg-code">SDG 3</div><div class="sdg-desc">員工心理韌性、情緒調節、家庭幸福支持</div></div>
+        <div class="sdg-row"><div class="sdg-code">SDG 4</div><div class="sdg-desc">校園公益教育、未來軟實力素養培力</div></div>
+        <div class="sdg-row"><div class="sdg-code">SDG 8</div><div class="sdg-desc">組織韌性、人才留任發展、職場效能提升</div></div>
+        <div class="sdg-row"><div class="sdg-code">SDG 10</div><div class="sdg-desc">將企業專業教育資源精準導入校園</div></div>
+        <div class="sdg-row"><div class="sdg-code">SDG 17</div><div class="sdg-desc">串聯企業、織英協會、師資與校園的共好合作模式</div></div>
+      </div>
+      <div class="report-box reveal-r">
+        <div class="report-title"><i class="fa-solid fa-file-contract"></i>永續報告書文字範本</div>
+        <div class="report-label">完成計畫後可直接套用</div>
+        <div class="report-text">本公司支持《企業留才 × 未來人才共好培力公益計畫》，結合腦科學情緒韌性與溝通教育，推動企業內部員工培力與外部校園公益支持。年度內共完成 XX 場企業員工工作坊與 XX 場校園教育場次，累計影響 XX 位員工與 XX 位學生，並透過滿意度調查與學員回饋，追蹤情緒覺察、壓力調節、心理安全感與溝通表達能力之提升。本計畫對應 SDG 3、SDG 4、SDG 8、SDG 10、SDG 17 及 GRI 403、404、413、203，展現企業在員工福祉、人才發展、教育支持與社會參與上的永續承諾。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-pre reveal">立即行動</div>
+      <h2 class="cta-title reveal" style="transition-delay:.1s">
+        加入官方帳號<br>進一步了解<span class="amber">計畫細節</span>
+      </h2>
+      <p class="cta-sub reveal" style="transition-delay:.2s">
+        歡迎透過以下方式與我們聯繫<br>為貴公司量身打造最省力的永續 ESG 方案
+      </p>
+      <div class="cta-options reveal" style="transition-delay:.3s">
+        <a href="https://lin.ee/SnqROh5" target="_blank" class="cta-option">
+          <div class="cta-opt-icon"><i class="fa-brands fa-line" style="color:#06C755;"></i></div>
+          <div class="cta-opt-title">加入 LINE 官方帳號</div>
+          <div class="cta-opt-desc">手機點擊直接加入好友<br>即時取得完整計畫說明與諮詢</div>
+          <div class="qr-wrap">
+            <img src="data:image/png;base64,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" alt="LINE QR Code">
+            <span class="qr-hint">電腦版請掃描 QR Code</span>
+          </div>
+        </a>
+        <a href="tel:063120098" class="cta-option">
+          <div class="cta-opt-icon"><i class="fa-solid fa-phone"></i></div>
+          <div class="cta-opt-title">直接來電洽談</div>
+          <div class="cta-opt-desc">06-3120098<br>專人為您說明，預約 15 分鐘 ESG 規劃交流</div>
+        </a>
+        <a href="mailto:info@chihying.org" class="cta-option">
+          <div class="cta-opt-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div class="cta-opt-title">發送 Email</div>
+          <div class="cta-opt-desc">info@chihying.org<br>我們將於一個工作天內與您聯繫</div>
+        </a>
+      </div>
+      <div class="cta-contacts reveal" style="transition-delay:.4s">
+        <div class="cta-contact"><i class="fa-solid fa-building-ngo"></i><strong>主辦：</strong>臺南市織英教育與公益協會</div>
+        <div class="cta-contact"><i class="fa-solid fa-chalkboard-user"></i><strong>師資：</strong>中華國際 NLP 教練研究發展教育協會</div>
+      </div>
+      <div class="cta-orgs reveal" style="transition-delay:.5s">讓一筆 ESG 預算，對內留才、對外揚名，共同編織永續共好的未來。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">© 臺南市織英教育與公益協會｜師資合作：中華國際 NLP 教練研究發展教育協會｜<a href="tel:063120098" style="color:inherit;text-decoration:underline;">06-3120098</a>｜<a href="mailto:info@chihying.org" style="color:inherit;text-decoration:underline;">info@chihying.org</a></div>
+</footer>
+
+<script>
+(function(){
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target);}
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  function init(){
+    document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-s').forEach(function(el){observer.observe(el);});
+  }
+  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+  var secs=document.querySelectorAll('section[id]');
+  var links=document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll',function(){
+    var cur='';
+    secs.forEach(function(s){if(window.scrollY>=s.offsetTop-80)cur=s.id;});
+    links.forEach(function(a){a.style.color=a.getAttribute('href')==='#'+cur?'rgba(212,163,115,.95)':'rgba(255,255,255,.65)';});
+  },{passive:true});
+})();
+</script>
+</body>
+</html>
