@@ -592,6 +592,38 @@ a.nav-brand:hover { color: var(--gold-lt, #E8C06A); }
 /* ── SMOOTH SCROLL already on html tag, just ensure ── */
 html { scroll-behavior: smooth; }
 
+
+/* ── COURSE DETAIL: expanded list style ── */
+.course-detail { display:flex; flex-direction:column; gap:12px; }
+.course-detail-group { display:flex; flex-direction:column; gap:6px; }
+.course-detail-label {
+  font-size:12px; font-weight:700; letter-spacing:.06em;
+  color:var(--secondary-green); display:flex; align-items:center; gap:5px;
+}
+.course-detail-group.campus .course-detail-label { color:var(--amber-orange); }
+.course-detail-list {
+  list-style:none; display:flex; flex-direction:column; gap:4px; padding-left:2px;
+}
+.course-detail-list li {
+  font-size:13px; color:var(--muted); line-height:1.55;
+  display:flex; align-items:flex-start; gap:6px;
+}
+.course-detail-list li::before {
+  content:"✓"; color:var(--secondary-green); font-size:.8rem;
+  flex-shrink:0; margin-top:1px;
+}
+.course-detail-campus {
+  font-size:13px; color:var(--muted); line-height:1.6; margin:0;
+  padding-left:2px; border-left:2px solid var(--gold-text);
+  padding-left:8px;
+}
+/* keep card height consistent on desktop */
+@media(min-width:901px){
+  .course-card { min-height:520px; }
+}
+/* remove old course-tags styles conflict */
+.course-tags { display:none; }
+
 </style>
 </head>
 <body>
@@ -748,7 +780,7 @@ html { scroll-behavior: smooth; }
     <div class="nlp-intro">
       <div class="nlp-text">
         <h2 class="sec-title reveal">結合 NLP 教練師資<br>當場改變，真正帶得走</h2>
-        <p class="sec-sub reveal" style="transition-delay:.1s">NLP 教練式培訓透過腦科學原理與強而有力的教練提問，讓學員在互動中自發覺察並當場取得突破，不只是聽過，而是能真正落實於工作與生活。<br><br>結合中華國際 NLP 教練研究發展教育協會專業師資，導入腦科學概念與教練式引導，確保培訓具備高度互動性與實質行動轉化率。</p>
+        <p class="sec-sub reveal" style="transition-delay:.1s">NLP 教練式培訓透過腦科學原理與強而有力的教練提問，讓學員在互動中自發覺察並當場取得突破，不只是聽過，而是能真正落實於工作與生活。<br><br>結合社團法人中華國際 NLP 教練研究發展教育協會專業師資，導入腦科學概念與教練式引導，確保培訓具備高度互動性與實質行動轉化率。</p>
       </div>
       <div class="nlp-vs reveal-r">
         <div class="vs-bad">
@@ -801,6 +833,8 @@ html { scroll-behavior: smooth; }
     <h2 class="sec-title reveal">熱門工作坊主題</h2>
     <p class="sec-sub reveal">企業內訓 × 校園公益場次皆適用，可依需求彈性選擇主題，模組化設計彈性組合。</p>
     <div class="courses-grid">
+
+      <!-- 1 情緒與壓力調節 -->
       <div class="course-card reveal" style="transition-delay:.06s">
         <div class="course-top"></div>
         <div class="course-body">
@@ -809,12 +843,24 @@ html { scroll-behavior: smooth; }
           <div class="course-name">情緒與壓力調節工作坊</div>
           <div class="course-core">建立情緒覺察、壓力調節與自我安定能力，從腦科學層面解決耗竭問題。</div>
           <div class="course-divider"></div>
-          <div class="course-tags">
-            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：提升抗壓力與工作穩定度</span>
-            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：賦能學子自我照顧能力</span>
+          <div class="course-detail">
+            <div class="course-detail-group">
+              <div class="course-detail-label"><i class="fa-solid fa-building"></i> 企業</div>
+              <ul class="course-detail-list">
+                <li>降低隱形缺勤，提升員工抗壓力與工作穩定度</li>
+                <li>建立心理防禦機制，減少心累導致的低效率</li>
+                <li>打造具安全感的職場，提升向心力與留任率</li>
+              </ul>
+            </div>
+            <div class="course-detail-group campus">
+              <div class="course-detail-label"><i class="fa-solid fa-school"></i> 校園</div>
+              <p class="course-detail-campus">將心理健康資源帶入校園，讓弱勢學子獲得情緒調控與抗挫力培育</p>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- 2 高效領導式溝通 -->
       <div class="course-card reveal" style="transition-delay:.12s">
         <div class="course-top"></div>
         <div class="course-body">
@@ -823,12 +869,24 @@ html { scroll-behavior: smooth; }
           <div class="course-name">高效領導式溝通工作坊</div>
           <div class="course-core">建立理解、表達、提問與影響力溝通能力，讓每次對話都有實質效果。</div>
           <div class="course-divider"></div>
-          <div class="course-tags">
-            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：強化主管與跨部門協作效率</span>
-            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：提升人際互動與職場軟實力</span>
+          <div class="course-detail">
+            <div class="course-detail-group">
+              <div class="course-detail-label"><i class="fa-solid fa-building"></i> 企業</div>
+              <ul class="course-detail-list">
+                <li>消除跨部門溝通內耗，達成跨階層高效同頻</li>
+                <li>以教練式提問取代傳統命令，激發部屬主動當責</li>
+                <li>確保公司政策與專案進度精準下達</li>
+              </ul>
+            </div>
+            <div class="course-detail-group campus">
+              <div class="course-detail-label"><i class="fa-solid fa-school"></i> 校園</div>
+              <p class="course-detail-campus">將職場溝通軟實力提前帶進校園，協助青年在踏入社會前建立有效表達與傾聽能力</p>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- 3 目標突破 -->
       <div class="course-card reveal" style="transition-delay:.18s">
         <div class="course-top"></div>
         <div class="course-body">
@@ -837,12 +895,24 @@ html { scroll-behavior: smooth; }
           <div class="course-name">目標突破與高效執行力工作坊</div>
           <div class="course-core">釐清目標、突破卡點，建立穩定行動狀態，讓計畫不只停在紙上。</div>
           <div class="course-divider"></div>
-          <div class="course-tags">
-            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：加速專案成果落地</span>
-            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：協助青年建立生涯行動規劃</span>
+          <div class="course-detail">
+            <div class="course-detail-group">
+              <div class="course-detail-label"><i class="fa-solid fa-building"></i> 企業</div>
+              <ul class="course-detail-list">
+                <li>將公司大願景精準拆解為具體行動</li>
+                <li>優化大腦決策迴路，告別拖延</li>
+                <li>加速專案成果落地</li>
+              </ul>
+            </div>
+            <div class="course-detail-group campus">
+              <div class="course-detail-label"><i class="fa-solid fa-school"></i> 校園</div>
+              <p class="course-detail-campus">將目標規劃思維帶入青年生涯探索，幫助學子建立行動力與自我負責意識</p>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- 4 親子幸福關係 -->
       <div class="course-card reveal" style="transition-delay:.24s">
         <div class="course-top"></div>
         <div class="course-body">
@@ -851,26 +921,49 @@ html { scroll-behavior: smooth; }
           <div class="course-name">親子幸福關係工作坊</div>
           <div class="course-core">透過親子共學與世代對話，建立家庭情感連結，解決員工後顧之憂。</div>
           <div class="course-divider"></div>
-          <div class="course-tags">
-            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：打造家庭友善職場 — 30場+驗證</span>
-            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：支持家庭和諧與世代理解</span>
+          <div class="course-detail">
+            <div class="course-detail-group">
+              <div class="course-detail-label"><i class="fa-solid fa-building"></i> 企業</div>
+              <ul class="course-detail-list">
+                <li>解決親子衝突與家庭耗神，讓員工上班能 100% 專注</li>
+                <li>打造家庭友善職場福利，留住核心中高階骨幹</li>
+                <li>內訓成效直接轉化為永續報告書員工福祉亮點</li>
+              </ul>
+            </div>
+            <div class="course-detail-group campus">
+              <div class="course-detail-label"><i class="fa-solid fa-school"></i> 校園</div>
+              <p class="course-detail-campus">將家庭關係修復資源帶進社區，支持在地家庭重建世代連結，從根本照顧社會基底</p>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- 5 親子財商共學 -->
       <div class="course-card reveal" style="transition-delay:.30s">
         <div class="course-top"></div>
         <div class="course-body">
           <i class="fa-solid fa-coins course-card-icon"></i>
           <span class="course-pain-tag">對治：人才難留、ESG痛點</span>
           <div class="course-name">親子財商共學工作坊</div>
-          <div class="course-core">遊戲化體驗引導金錢與資源管理意識，讓理財教育成為家庭對話的開始。</div>
+          <div class="course-core">引導金錢與資源管理意識，讓理財教育成為家庭對話的開始。</div>
           <div class="course-divider"></div>
-          <div class="course-tags">
-            <span class="course-tag tag-in"><i class="fa-solid fa-building"></i>企業：員工親子日首選</span>
-            <span class="course-tag tag-out"><i class="fa-solid fa-school"></i>校園：建立青年正確金錢觀</span>
+          <div class="course-detail">
+            <div class="course-detail-group">
+              <div class="course-detail-label"><i class="fa-solid fa-building"></i> 企業</div>
+              <ul class="course-detail-list">
+                <li>調整家庭財富信念，減少員工因財務不安全感導致的分心</li>
+                <li>提供市場稀缺的兩代財商共學，成為有感的留才吸鐵</li>
+                <li>內化資源配置意識，同步提升工作成本效益</li>
+              </ul>
+            </div>
+            <div class="course-detail-group campus">
+              <div class="course-detail-label"><i class="fa-solid fa-school"></i> 校園</div>
+              <p class="course-detail-campus">將正確金錢觀帶入家庭，讓財商教育普及至每一個孩子</p>
+            </div>
           </div>
         </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -1022,7 +1115,7 @@ html { scroll-behavior: smooth; }
       </div>
       <div class="cta-contacts reveal" style="transition-delay:.4s">
         <div class="cta-contact"><i class="fa-solid fa-building-ngo"></i><strong>主辦：</strong>臺南市織英教育與公益協會</div>
-        <div class="cta-contact"><i class="fa-solid fa-chalkboard-user"></i><strong>師資：</strong>中華國際 NLP 教練研究發展教育協會</div>
+        <div class="cta-contact"><i class="fa-solid fa-chalkboard-user"></i><strong>師資：</strong>社團法人中華國際 NLP 教練研究發展教育協會</div>
       </div>
       <div class="cta-orgs reveal" style="transition-delay:.5s">讓一筆 ESG 預算，對內留才、對外揚名，共同編織永續共好的未來。</div>
     </div>
@@ -1030,7 +1123,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <footer>
-  <div class="footer-text">© 臺南市織英教育與公益協會｜師資合作：中華國際 NLP 教練研究發展教育協會｜<a href="tel:063120098" style="color:inherit;text-decoration:underline;">06-3120098</a>｜<a href="mailto:info@chihying.org" style="color:inherit;text-decoration:underline;">info@chihying.org</a></div>
+  <div class="footer-text">© 臺南市織英教育與公益協會｜師資合作：社團法人中華國際 NLP 教練研究發展教育協會｜<a href="tel:063120098" style="color:inherit;text-decoration:underline;">06-3120098</a>｜<a href="mailto:info@chihying.org" style="color:inherit;text-decoration:underline;">info@chihying.org</a></div>
 </footer>
 
 <script>
